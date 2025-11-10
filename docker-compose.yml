@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  # Your CrewAI RAG API service
+  rag-api:
+    # build: 
+    #   context: .
+    #   dockerfile: Dockerfile
+    image: rag-api # Build the image from the Dockerfile in the current directory
+    container_name: crewai_rag_api
+    environment:
+      DB_USER: rag_user
+      DB_PASSWORD: rag_password
+      DB_PORT: 5432
+      DB_NAME: rag_db
+      # Pass the DATABASE_URL to the API container.
+      # 'host.docker.internal' is a special DNS name that points to the host machine.
+      DATABASE_URL: postgresql://rag_user:rag_password@host.docker.internal:5432/rag_db
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+    ports:
+      - "8000:8000"
+    networks:
+      - rag-network
+    # This allows the container to resolve 'host.docker.internal'
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: always
+
+  # The OpenWebUI frontend service
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui
+    environment:
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+    ports:
+      - "3000:8080"
+    volumes:
+      - ./data:/app/openweb
+    networks:
+      - rag-network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+networks:
+  rag-network:
+    driver: bridge
