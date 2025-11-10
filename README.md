@@ -515,15 +515,15 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 **⭐ Star this repo if it helped you! ⭐**
 
-[🐛 Report Bug](https://github.com/syedasad-kiwi/agentic-rag-poc/issues) • [✨ Request Feature](https://github.com/syedasad-kiwi/agentic-rag-poc/issues) • [💬 Discussions](https://github.com/syedasad-kiwi/agentic-rag-poc/discussions)
+[🐛 Report Bug](https://github.com/hammad7/crewai-agentic-rag-gemma3/issues) • [✨ Request Feature](https://github.com/hammad7/crewai-agentic-rag-gemma3/issues) • [💬 Discussions](https://github.com/hammad7/crewai-agentic-rag-gemma3/discussions)
 
 </div>
 
 #### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/syedasad-kiwi/agentic-rag-poc.git
-cd agentic-rag-poc
+git clone https://github.com/hammad7/crewai-agentic-rag-gemma3.git
+cd crewai-agentic-rag-gemma3
 ```
 
 #### 2. Install and Setup Ollama
